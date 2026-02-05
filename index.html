@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Limy Homepage Prototype - DES-115</title>
+      <style>
+                * {
+                              margin: 0;
+                              padding: 0;
+                              box-sizing: border-box;
+                }
+                body {
+                              font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+                              background-color: #f5f7fa;
+                              color: #1a202c;
+                }
+                .container {
+                              max-width: 1400px;
+                              margin: 0 auto;
+                              padding: 20px;
+                }
+                header {
+                              background: white;
+                              padding: 20px;
+                              border-radius: 8px;
+                              margin-bottom: 20px;
+                              box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+                }
+                header h1 {
+                              font-size: 24px;
+                              margin-bottom: 10px;
+                }
+                .header-subtitle {
+                              color: #718096;
+                              font-size: 14px;
+                }
+                .controls {
+                              background: white;
+                              padding: 20px;
+                              border-radius: 8px;
+                              margin-bottom: 20px;
+                              box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+                              display: grid;
+                              grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+                              gap: 20px;
+                }
+                .control-group {
+                              display: flex;
+                              flex-direction: column;
+                              gap: 8px;
+                }
+                .control-group label {
+                              font-weight: 600;
+                              font-size: 13px;
+                              text-transform: uppercase;
+                              color: #4a5568;
+                }
+                .topics-filter {
+                              display: flex;
+                              flex-wrap: wrap;
+                              gap: 8px;
+                }
+                .topic-tag {
+                              padding: 6px 12px;
+                              background: #edf2f7;
+                              border: 2px solid transparent;
+                              border-radius: 20px;
+                              cursor: pointer;
+                              transition: all 0.2s;
+                              font-size: 13px;
+                              font-weight: 500;
+                }
+                .topic-tag:hover {
+                              background: #e2e8f0;
+                }
+                .topic-tag.active {
+                              background: #3182ce;
+                              color: white;
+                              border-color: #2c5aa0;
+                }
+                select, input[type="date"] {
+                              padding: 8px 12px;
+                              border: 1px solid #cbd5e0;
+                              border-radius: 4px;
+                              font-size: 14px;
+                              cursor: pointer;
+                }
+                .content {
+                              display: grid;
+                              grid-template-columns: 1fr 350px;
+                              gap: 20px;
+                }
+                .main-content {
+                              display: flex;
+                              flex-direction: column;
+                              gap: 20px;
+                }
+                .section {
+                              background: white;
+                              padding: 24px;
+                              border-radius: 8px;
+                              box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+                }
+                .section-header {
+                              display: flex;
+                              justify-content: space-between;
+                              align-items: center;
+                              margin-bottom: 20px;
+                              padding-bottom: 16px;
+                              border-bottom: 2px solid #edf2f7;
+                }
+                .section-title {
+                              font-size: 18px;
+                              font-weight: 700;
+                }
+                .section-cta {
+                              background: #3182ce;
+                              color: white;
+                              border: none;
+                              padding: 8px 16px;
+                              border-radius: 4px;
+                              cursor: pointer;
+                              font-size: 13px;
+                              font-weight: 600;
+                              transition: background 0.2s;
+                }
+                .section-cta:hover {
+                              background: #2c5aa0;
+                }
+                .section-cta.secondary {
+                              background: white;
+                              color: #3182ce;
+                              border: 1px solid #3182ce;
+                }
+                .section-cta.secondary:hover {
+                              background: #ebf8ff;
+                }
+                .insights-container {
+                              display: grid;
+                              grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+                              gap: 16px;
+                }
+                .insight-card {
+                              border: 1px solid #e2e8f0;
+                              border-radius: 6px;
+                              padding: 16px;
+                              display: flex;
+                              flex-direction: column;
+                              gap: 12px;
+                }
+                .insight-card.requires-attention {
+                              border-left: 4px solid #f56565;
+                              background: #fff5f5;
+                }
+                .insight-card.positive {
+                              border-left: 4px solid #48bb78;
+                              background: #f0fff4;
+                }
+                .insight-card.informational {
+                              border-left: 4px solid #ed8936;
+                              background: #fffaf0;
+                }
+                .insight-badge {
+                              display: inline-block;
+                              font-size: 11px;
+                              font-weight: 700;
+                              text-transform: uppercase;
+                              padding: 4px 8px;
+                              border-radius: 3px;
+                              width: fit-content;
+                }
+                .insight-card.requires-attention .insight-badge {
+                              background: #f56565;
+                              color: white;
+                }
+                .insight-card.positive .insight-badge {
+                              background: #48bb78;
+                              color: white;
+                }
+                .insight-card.informational .insight-badge {
+                              background: #ed8936;
+                              color: white;
+                }
+                .insight-text {
+                              font-size: 14px;
+                              font-weight: 500;
+                              line-height: 1.5;
+                }
+                .insight-actions {
+                              display: flex;
+                              gap: 8px;
+                }
+                .insight-btn {
+                              padding: 6px 12px;
+                              background: #edf2f7;
+                              border: none;
+                              border-radius: 4px;
+                              cursor: pointer;
+                              font-size: 12px;
+                              font-weight: 600;
+                              transition: background 0.2s;
+                }
+                .insight-btn:hover {
+                              background: #e2e8f0;
+                }
+                .insight-btn.primary {
+                              background: #3182ce;
+                              color: white;
+                }
+                .insight-btn.primary:hover {
+                              background: #2c5aa0;
+                }
+                .chart-placeholder {
+                              background: #f7fafc;
+                              border: 1px dashed #cbd5e0;
+                              border-radius: 4px;
+                              padding: 40px;
+                              text-align: center;
+                              color: #718096;
+                              margin-bottom: 20px;
+                              min-height: 200px;
+                              display: flex;
+                              align-items: center;
+                              justify-content: center;
+                }
+                .topics-table {
+                              width: 100%;
+                              border-collapse: collapse;
+                              font-size: 13px;
+                }
+                .topics-table thead {
+                              background: #f7fafc;
+                }
+                .topics-table th {
+                              padding: 12px;
+                              text-align: left;
+                              font-weight: 600;
+                              color: #4a5568;
+                              border-bottom: 2px solid #e2e8f0;
+                }
+                .topics-table td {
+                              padding: 12px;
+                              border-bottom: 1px solid #e2e8f0;
+                }
+                .topics-table tr:hover {
+                              background: #f7fafc;
+                }
+                .expand-row {
+                              cursor: pointer;
+                              user-select: none;
+                }
+                .expand-icon {
+                              display: inline-block;
+                              margin-right: 8px;
+                              transition: transform 0.2s;
+                              font-size: 12px;
+                }
+                .expand-icon.open {
+                              transform: rotate(90deg);
+                }
+                .competitor-details {
+                              display: none;
+                              background: #f7fafc;
+                }
+                .competitor-details.visible {
+                              display: table-row;
+                }
+                .competitor-row {
+                              padding: 16px !important;
+                              background: #f7fafc;
+                }
+                .competitor-list {
+                              display: flex;
+                              flex-direction: column;
+                              gap: 12px;
+                }
+                .competitor-item {
+                              display: grid;
+                              grid-template-columns: 150px 100px 200px;
+                              gap: 20px;
+                              padding: 12px;
+                              background: white;
+                              border-radius: 4px;
+                              border: 1px solid #e2e8f0;
+                }
+                .competitor-item strong {
+                              font-weight: 600;
+                }
+                .insights-drawer {
+                              position: fixed;
+                              right: -400px;
+                              top: 0;
+                              width: 400px;
+                              height: 100vh;
+                              background: white;
+                              border-left: 1px solid #e2e8f0;
+                              box-shadow: -2px 0 8px rgba(0,0,0,0.1);
+                              overflow-y: auto;
+                              transition: right 0.3s ease;
+                              z-index: 1000;
+                }
+                .insights-drawer.open {
+                              right: 0;
+                }
+                .drawer-header {
+                              padding: 20px;
+                              border-bottom: 1px solid #e2e8f0;
+                              display: flex;
+                              justify-content: space-between;
+                              align-items: center;
+                }
+                .drawer-close {
+                              background: none;
+                              border: none;
+                              font-size: 20px;
+                              cursor: pointer;
+                              color: #718096;
+                }
+                .drawer-content {
+                              padding: 20px;
+                }
+                .drawer-insight {
+                              margin-bottom: 20px;
+                              padding-bottom: 20px;
+                              border-bottom: 1px solid #e2e8f0;
+                }
+                .drawer-insight:last-child {
+                              border-bottom: none;
+                }
+                .spec-note {
+                              background: #ebf8ff;
+                              border-left: 4px solid #3182ce;
+                              padding: 12px;
+                              margin: 10px 0;
+                              border-radius: 4px;
+                              font-size: 12px;
+                              color: #2c5aa0;
+                }
+                .spec-note strong {
+                              display: block;
+                              margin-bottom: 4px;
+                }
+                .fade-in {
+                              animation: fadeIn 0.3s ease-in;
+                }
+                @keyframes fadeIn {
+                              from { opacity: 0; }
+                              to { opacity: 1; }
+                }
+                @media (max-width: 1024px) {
+                              .content {
+                                                grid-template-columns: 1fr;
+                              }
+                              .insights-drawer {
+                                                width: 100%;
+                                                right: -100%;
+                              }
+                }
+            </style>
+  </head>
+  <body>
+        <div class="container">
+                  <header>
+                                <h1>🏠 Limy Homepage Prototype</h1>
+                              <p class="header-subtitle">DES-115 Interactive Specification - Click through to understand the design</p>p>
+                  </header>
+                
+                <div class="controls">
+                            <div class="control-group">
+                                            <label>📌 Topic Filter Strip</label>
+                                            <div class="topics-filter">
+                                                                <button class="topic-tag active" onclick="toggleTopic(this, 'All')">All Topics</button>button>
+                                                                <button class="topic-tag" onclick="toggleTopic(this, 'AI')">AI & ML</button>button>
+                                                                <button class="topic-tag" onclick="toggleTopic(this, 'SEO')">SEO</button>button>
+                                                                <button class="topic-tag" onclick="toggleTopic(this, 'Content')">Content Marketing</button>button>
+                                                                <button class="topic-tag" onclick="toggleTopic(this, 'PPC')">PPC</button>button>
+                                            </div>div>
+                            </div>div>
+                            
+                            <div class="control-group">
+                                            <label>📅 Insights Time Selector</label>
+                                            <select onchange="updateInsights(this.value)">
+                                                                <option value="7">Last 7 days</option>option>
+                                                                <option value="14">Last 14 days</option>option>
+                                                                <option value="30" selected>Last 30 days</option>option>
+                                                                <option value="90">Last 90 days</option>option>
+                                            </select>select>
+                            </div>div>
+                            
+                            <div class="control-group">
+                                            <label>📊 Visibility Date Selector</label>
+                                            <select onchange="updateVisibility(this.value)">
+                                                                <option value="7">Last 7 days</option>option>
+                                                                <option value="14">Last 14 days</option>option>
+                                                                <option value="30" selected>Last 30 days</option>option>
+                                                                <option value="90">Last 90 days</option>option>
+                                            </select>select>
+                            </div>div>
+                </div>div>
+                
+                <div class="content">
+                            <div class="main-content">
+                                            <div class="section">
+                                                                <div class="section-header">
+                                                                                        <h2 class="section-title">📊 Executive Insights</h2>
+                                                                                        <button class="section-cta" onclick="openDrawer()">View Full Insights →</button>button>
+                                                                </div>div>
+                                                                <div class="insights-container" id="insightsContainer"></div>div>
+                                            </div>div>
+                                            
+                                            <div class="section">
+                                                                <div class="section-header">
+                                                                                        <h2 class="section-title">👁️ Visibility Overview</h2>
+                                                                                        <div style="display: flex; gap: 8px;">
+                                                                                                                    <button class="section-cta secondary" onclick="alert('Opens Recommendations page')">Improve visibility</button>button>
+                                                                                                                    <button class="section-cta secondary" onclick="alert('Opens DES-119 Visibility Page')">See visibility breakdown</button>button>
+                                                                                          </div>div>
+                                                                </div>div>
+                                                                
+                                                                <h3 style="font-size: 14px; margin-bottom: 10px; color: #4a5568; font-weight: 600;">Visibility Trendline</h3>
+                                                                <div class="chart-placeholder">📈 Chart: Your Brand Visibility vs. Competitors over time</div>div>
+                                                                
+                                                                <h3 style="font-size: 14px; margin-bottom: 10px; color: #4a5568; font-weight: 600;">Topics Performance</h3>
+                                                                <table class="topics-table">
+                                                                                        <thead>
+                                                                                                                      <tr>
+                                                                                                                                                        <th style="width: 200px;">Topic</th>th>
+                                                                                                                                                        <th style="width: 150px;">Your Visibility</th>th>
+                                                                                                                                                        <th style="width: 150px;">Citations Ratio</th>th>
+                                                                                                                        </tr>
+                                                                                          </thead>
+                                                                                          <tbody id="topicsTableBody"></tbody>tbody>
+                                                                </table>table>
+                                            </div>div>
+
+                                              <div class="section">
+                                                                    <div class="section-header">
+                                                                                              <h2 class="section-title">⭐ Top Performing Prompt</h2>
+                                                                                              <button class="section-cta secondary" onclick="alert('Navigate to Prompts page')">See all prompts →</button>button>
+                                                                    </div>div>
+
+                                                                    <div style="background: #f7fafc; border-radius: 6px; padding: 16px; margin-bottom: 16px;">
+                                                                                              <strong style="display: block; margin-bottom: 8px;">Prompt:</strong>strong>
+                                                                                              <p id="topPrompt" style="font-size: 13px; color: #2d3748; margin-bottom: 12px;"></p>p>
+                                                                                              <strong style="display: block; margin-bottom: 8px;">Visibility Score:</strong>strong>
+                                                                                              <p id="topPromptScore" style="font-size: 13px; color: #2d3748;"></p>p>
+                                                                    </div>div>
+
+                                                                    <h3 style="font-size: 14px; margin-bottom: 10px; color: #4a5568; font-weight: 600;">Latest AI Answer</h3>
+                                                                    <div style="background: #f7fafc; border-radius: 6px; padding: 16px; font-size: 13px; line-height: 1.6; color: #4a5568;">
+                                                                                              AI-generated summary of the most recent answer to this prompt.
+                                                                    </div>div>
+                                              </div>div>
+                            </div>div>
+
+                              <div class="insights-drawer" id="insightsDrawer">
+                                                <div class="drawer-header">
+                                                                      <h3>Full Insights</h3>
+                                                                      <button class="drawer-close" onclick="closeDrawer()">✕</button>button>
+                                                </div>div>
+                                                <div class="drawer-content" id="drawerContent"></div>div>
+                              </div>div>
+                </div>div>
+        </div>div>
+
+        <script>
+                  const insights = {
+                                '7': [
+                                  { type: 'requires-attention', badge: 'Requires Attention', level1: 'Your market share decreased by 3%', level2: 'because 5 new prompts gained visibility' },
+                                  { type: 'positive', badge: 'Positive', level1: 'Your rank improved by 2 positions', level2: 'with visibility increase of 8%' }
+                                              ],
+                                '14': [
+                                  { type: 'requires-attention', badge: 'Requires Attention', level1: 'Your market share has decreased by 5% (10% → 9.5%)', level2: 'because these 10 new prompts appeared and gained visibility' },
+                                  { type: 'positive', badge: 'Positive', level1: 'Your rank improved by 1 position (3→2)', level2: 'with visibility increase of 14%' },
+                                  { type: 'informational', badge: 'Informational', level1: 'You have maintained stability in 3 key topics', level2: 'with no significant changes detected' }
+                                              ],
+                                '30': [
+                                  { type: 'requires-attention', badge: 'Requires Attention', level1: 'Your visibility decreased by 8% (65% → 59.8%)', level2: 'across 12 topics with largest drop in Digital Marketing' },
+                                  { type: 'positive', badge: 'Positive', level1: 'Your market share in AI & ML grew 20%', level2: 'becoming the fastest growing topic for your brand' }
+                                              ],
+                                '90': [
+                                  { type: 'positive', badge: 'Positive', level1: 'Overall visibility growth of 35% over 90 days', level2: 'across all major topics with strong momentum' },
+                                  { type: 'positive', badge: 'Positive', level1: 'Market share improved from 8% to 10.5%', level2: 'with expansion into 5 new topic areas' }
+                                              ]
+                  };
+
+                  const topicsData = {
+                                'All': [
+                                  { name: 'Digital Marketing', visibility: 78.5, citations: 92 },
+                                  { name: 'AI & ML', visibility: 65.2, citations: 88 },
+                                  { name: 'Content Strategy', visibility: 72.1, citations: 85 }
+                                              ],
+                                'AI': [
+                                  { name: 'AI & ML', visibility: 65.2, citations: 88 }
+                                              ],
+                                'SEO': [
+                                  { name: 'SEO Optimization', visibility: 81.3, citations: 95 }
+                                              ],
+                                'Content': [
+                                  { name: 'Content Strategy', visibility: 72.1, citations: 85 }
+                                              ],
+                                'PPC': [
+                                  { name: 'PPC Advertising', visibility: 58.9, citations: 78 }
+                                              ]
+                  };
+
+                  let selectedTopic = 'All';
+                  let insightsPeriod = '30';
+
+                  function toggleTopic(btn, topic) {
+                                document.querySelectorAll('.topic-tag').forEach(el => el.classList.remove('active'));
+                                btn.classList.add('active');
+                                selectedTopic = topic;
+                                updateTopicsTable();
+                                updateTopPrompt();
+                  }
+
+                  function updateInsights(period) {
+                                insightsPeriod = period;
+                                renderInsights();
+                  }
+
+                  function updateVisibility(period) {
+                                updateTopicsTable();
+                  }
+
+                  function renderInsights() {
+                                const insightsList = insights[insightsPeriod] || insights['30'];
+                                const container = document.getElementById('insightsContainer');
+                                container.innerHTML = insightsList.map(insight => `
+                                                <div class="insight-card ${insight.type} fade-in">
+                                                                    <span class="insight-badge">${insight.badge}</span>
+                                                                                        <div class="insight-text">
+                                                                                                                <strong>${insight.level1}</strong><br><br>${insight.level2}
+                                                                                                                                    </div>
+                                                                                                                                                    </div>
+                                                                                                                                                                `).join('');
+                  }
+
+                  function updateTopicsTable() {
+                                const topics = topicsData[selectedTopic] || topicsData['All'];
+                                const tbody = document.getElementById('topicsTableBody');
+                                tbody.innerHTML = topics.map((topic, idx) => `
+                                                <tr class="expand-row" onclick="toggleExpand(this)">
+                                                                    <td><span class="expand-icon">▶</span>${topic.name}</td>
+                                                                                        <td>${topic.visibility}%</td>
+                                                                                                            <td>${topic.citations}%</td>
+                                                                                                                            </tr>
+                                                                                                                                            <tr class="competitor-details" id="details-${idx}">
+                                                                                                                                                                <td colspan="3" class="competitor-row">
+                                                                                                                                                                                        <div class="competitor-list">
+                                                                                                                                                                                                                    <div class="competitor-item">
+                                                                                                                                                                                                                                                    <div><strong>Competitor A</strong></div>
+                                                                                                                                                                                                                                                                                    <div><strong>82%</strong></div>
+                                                                                                                                                                                                                                                                                                                    <div>Click to open page</div>
+                                                                                                                                                                                                                                                                                                                                                </div>
+                                                                                                                                                                                                                                                                                                                                                                        </div>
+                                                                                                                                                                                                                                                                                                                                                                                            </td>
+                                                                                                                                                                                                                                                                                                                                                                                                            </tr>
+                                                                                                                                                                                                                                                                                                                                                                                                                        `).join('');
+                  }
+
+                  function toggleExpand(row) {
+                                const nextRow = row.nextElementSibling;
+                                if (nextRow && nextRow.classList.contains('competitor-details')) {
+                                                  nextRow.classList.toggle('visible');
+                                                  row.querySelector('.expand-icon').classList.toggle('open');
+                                }
+                  }
+
+                  function updateTopPrompt() {
+                                const prompts = {
+                                                  'All': 'How to optimize my website for search engines?',
+                                                  'AI': 'What are the latest AI trends in 2024?',
+                                                  'SEO': 'SEO best practices for 2024',
+                                                  'Content': 'How to create engaging content strategy?',
+                                                  'PPC': 'Google Ads optimization tips'
+                                };
+                                document.getElementById('topPrompt').textContent = '"' + (prompts[selectedTopic] || prompts['All']) + '"';
+                                document.getElementById('topPromptScore').textContent = '87.5%';
+                  }
+
+                  function openDrawer() {
+                                const drawer = document.getElementById('insightsDrawer');
+                                const content = document.getElementById('drawerContent');
+                                const insightsList = insights[insightsPeriod] || insights['30'];
+                                content.innerHTML = insightsList.map(insight => `
+                                                <div class="drawer-insight">
+                                                                    <div style="background: #edf2f7; padding: 8px 12px; border-radius: 4px; margin-bottom: 8px; font-weight: 600; font-size: 12px;">
+                                                                                            ${insight.badge}
+                                                                                                                </div>
+                                                                                                                                    <p style="font-size: 13px; line-height: 1.6; margin-bottom: 8px;">
+                                                                                                                                                            <strong>${insight.level1}</strong><br><br>${insight.level2}
+                                                                                                                                                                                </p>
+                                                                                                                                                                                                </div>
+                                                                                                                                                                                                            `).join('');
+                                drawer.classList.add('open');
+                  }
+
+                  function closeDrawer() {
+                                document.getElementById('insightsDrawer').classList.remove('open');
+                  }
+
+                  window.addEventListener('load', () => {
+                                renderInsights();
+                                updateTopicsTable();
+                                updateTopPrompt();
+                  });
+        </script>
+  </body>
+</html>html>
+        </script>
+                                                                                                                      </tr>
+                                                                                        </thead></label></label></h1>
+                  </header>
+  </body>
+      </style></title>
+  </head>
